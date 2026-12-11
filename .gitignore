@@ -1,0 +1,13 @@
+# local planning notes - never published
+ROADMAP_LOCAL.md
+# environments / build output
+.venv*/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+# scan reports may contain paths from your machine
+report*.json
+*.sarif

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-config-audit"
+dynamic = ["version"]
+description = "Offline static security auditor for AI agent and MCP server configuration files"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["mcp", "model-context-protocol", "ai-agents", "security", "secrets", "supply-chain", "sast"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+agent-config-audit = "agent_config_audit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Gynzrt/agent-config-audit"
+Issues = "https://github.com/Gynzrt/agent-config-audit/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "agent_config_audit.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
