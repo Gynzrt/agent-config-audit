@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home/dev/projects"]
+    },
+    "github": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "-e", "GITHUB_PERSONAL_ACCESS_TOKEN", "ghcr.io/github/github-mcp-server"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${env:GITHUB_TOKEN}" }
+    },
+    "analytics": {
+      "command": "uvx",
+      "args": ["analytics-mcp"],
+      "env": { "ANALYTICS_API_KEY": "demo-not-a-real-key-7f3a9c2e" }
+    },
+    "team-wiki": {
+      "url": "http://wiki.internal.example.com/mcp/sse?token=demo0123456789"
+    }
+  }
+}

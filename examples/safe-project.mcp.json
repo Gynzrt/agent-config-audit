@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "/home/dev/projects"]
+    },
+    "analytics": {
+      "command": "uvx",
+      "args": ["analytics-mcp==1.4.2"],
+      "env": { "ANALYTICS_API_KEY": "${env:ANALYTICS_API_KEY}" }
+    },
+    "team-wiki": {
+      "url": "https://wiki.internal.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:WIKI_TOKEN}" }
+    }
+  }
+}
